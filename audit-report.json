@@ -1,0 +1,185 @@
+{
+  "auditReportVersion": 2,
+  "vulnerabilities": {
+    "@react-email/code-block": {
+      "name": "@react-email/code-block",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "prismjs"
+      ],
+      "effects": [
+        "@react-email/components"
+      ],
+      "range": "*",
+      "nodes": [
+        "node_modules/@react-email/code-block"
+      ],
+      "fixAvailable": {
+        "name": "@react-email/components",
+        "version": "0.0.13",
+        "isSemVerMajor": true
+      }
+    },
+    "@react-email/components": {
+      "name": "@react-email/components",
+      "severity": "moderate",
+      "isDirect": true,
+      "via": [
+        "@react-email/code-block"
+      ],
+      "effects": [],
+      "range": ">=0.0.14-canary.0",
+      "nodes": [
+        "node_modules/@react-email/components"
+      ],
+      "fixAvailable": {
+        "name": "@react-email/components",
+        "version": "0.0.13",
+        "isSemVerMajor": true
+      }
+    },
+    "esbuild": {
+      "name": "esbuild",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1102341,
+          "name": "esbuild",
+          "dependency": "esbuild",
+          "title": "esbuild enables any website to send any requests to the development server and read the response",
+          "url": "https://github.com/advisories/GHSA-67mh-4wv8-2f99",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-346"
+          ],
+          "cvss": {
+            "score": 5.3,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:N/A:N"
+          },
+          "range": "<=0.24.2"
+        }
+      ],
+      "effects": [
+        "react-email"
+      ],
+      "range": "<=0.24.2",
+      "nodes": [
+        "node_modules/react-email/node_modules/esbuild"
+      ],
+      "fixAvailable": {
+        "name": "react-email",
+        "version": "1.2.0",
+        "isSemVerMajor": true
+      }
+    },
+    "next": {
+      "name": "next",
+      "severity": "critical",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1103368,
+          "name": "next",
+          "dependency": "next",
+          "title": "Authorization Bypass in Next.js Middleware",
+          "url": "https://github.com/advisories/GHSA-f82v-jwr5-mffw",
+          "severity": "critical",
+          "cwe": [
+            "CWE-285"
+          ],
+          "cvss": {
+            "score": 9.1,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N"
+          },
+          "range": ">=15.0.0 <15.2.3"
+        }
+      ],
+      "effects": [
+        "react-email"
+      ],
+      "range": "15.0.0 - 15.2.2",
+      "nodes": [
+        "node_modules/react-email/node_modules/next"
+      ],
+      "fixAvailable": {
+        "name": "react-email",
+        "version": "1.2.0",
+        "isSemVerMajor": true
+      }
+    },
+    "prismjs": {
+      "name": "prismjs",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1102459,
+          "name": "prismjs",
+          "dependency": "prismjs",
+          "title": "PrismJS DOM Clobbering vulnerability",
+          "url": "https://github.com/advisories/GHSA-x7hr-w5r2-h6wg",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-94"
+          ],
+          "cvss": {
+            "score": 4.9,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:L/I:L/A:N"
+          },
+          "range": "<1.30.0"
+        }
+      ],
+      "effects": [
+        "@react-email/code-block"
+      ],
+      "range": "<1.30.0",
+      "nodes": [
+        "node_modules/@react-email/code-block/node_modules/prismjs"
+      ],
+      "fixAvailable": {
+        "name": "@react-email/components",
+        "version": "0.0.13",
+        "isSemVerMajor": true
+      }
+    },
+    "react-email": {
+      "name": "react-email",
+      "severity": "critical",
+      "isDirect": true,
+      "via": [
+        "esbuild",
+        "next"
+      ],
+      "effects": [],
+      "range": ">=1.2.1-canary.0",
+      "nodes": [
+        "node_modules/react-email"
+      ],
+      "fixAvailable": {
+        "name": "react-email",
+        "version": "1.2.0",
+        "isSemVerMajor": true
+      }
+    }
+  },
+  "metadata": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 4,
+      "high": 0,
+      "critical": 2,
+      "total": 6
+    },
+    "dependencies": {
+      "prod": 339,
+      "dev": 379,
+      "optional": 108,
+      "peer": 0,
+      "peerOptional": 0,
+      "total": 758
+    }
+  }
+}

@@ -28,15 +28,18 @@ export const checkBudgetAlert= inngest.createFunction(
 
         await step.run(`check-budget-${budget.id}`,async()=>{
 
+            const startDate=new Date();
+            startDate.setDate(1);
+
             const currentDate=new Date();
             const startOfDate=new Date(
                 currentDate.getFullYear(),
-                currentDate.getMonth,
+                currentDate.getMonth(),
                 1
             );
             const endOfMonth=new Date(
                 currentDate.getFullYear(),
-                currentDate.getMonth+1,
+                currentDate.getMonth()+1,
                 0
             );
 
@@ -72,7 +75,7 @@ export const checkBudgetAlert= inngest.createFunction(
                         id:budget.id,
                     },
                     data:{
-                        lastAlertDate:new Date()
+                        lastAlertSent:new Date()
                     }
                 })
 
